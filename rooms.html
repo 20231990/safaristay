@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Rooms - Travel Explorer Hotels</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Modal Styling */
+    .modal {
+      display: none; /* Hidden by default */
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      overflow: auto;
+    }
+    .modal-content {
+      background: #fff;
+      margin: 5% auto;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      text-align: center;
+      position: relative;
+    }
+    .modal img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 25px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #0077cc;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: #005fa3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rooms.html" class="active">Rooms</a>
+      <a href="book.html">Book Now</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Our Rooms</h1>
+    <div class="card-container">
+      
+      <!-- Standard Room -->
+      <div class="card">
+        <img src="images/standard.jpg" alt="Standard Room">
+        <h2>Standard Room</h2>
+        <p>Perfect for budget travelers. Comfortable and cozy.</p>
+        <button class="btn" onclick="openModal('standard')">View Details</button>
+      </div>
+
+      <!-- Deluxe Room -->
+      <div class="card">
+        <img src="images/deluxe.jpg" alt="Deluxe Room">
+        <h2>Deluxe Room</h2>
+        <p>Spacious room with premium amenities and a stunning view.</p>
+        <button class="btn" onclick="openModal('deluxe')">View Details</button>
+      </div>
+
+      <!-- Suite -->
+      <div class="card">
+        <img src="images/suite.jpg" alt="Suite">
+        <h2>Executive Suite</h2>
+        <p>Luxury suite with private lounge, Jacuzzi, and 24/7 service.</p>
+        <button class="btn" onclick="openModal('suite')">View Details</button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Standard Room Modal -->
+  <div id="modal-standard" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('standard')">&times;</span>
+      <h2>Standard Room</h2>
+      <img src="images/standard.jpg" alt="Standard Room">
+      <p>Perfect for budget travelers. Includes:</p>
+      <ul>
+        <li>1 Queen Bed</li>
+        <li>Free WiFi</li>
+        <li>Air Conditioning</li>
+        <li>Complimentary Breakfast</li>
+      </ul>
+      <a href="book.html" class="btn">Book Now</a>
+    </div>
+  </div>
+
+  <!-- Deluxe Room Modal -->
+  <div id="modal-deluxe" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('deluxe')">&times;</span>
+      <h2>Deluxe Room</h2>
+      <img src="images/deluxe.jpg" alt="Deluxe Room">
+      <p>Spacious room with premium amenities:</p>
+      <ul>
+        <li>1 King Bed</li>
+        <li>Private Balcony</li>
+        <li>Flat-Screen TV</li>
+        <li>24/7 Room Service</li>
+      </ul>
+      <a href="book.html" class="btn">Book Now</a>
+    </div>
+  </div>
+
+  <!-- Suite Room Modal -->
+  <div id="modal-suite" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('suite')">&times;</span>
+      <h2>Executive Suite</h2>
+      <img src="images/suite.jpg" alt="Suite">
+      <p>Luxury suite for VIP stays:</p>
+      <ul>
+        <li>1 King Bed + Living Room</li>
+        <li>Private Jacuzzi</li>
+        <li>Lounge Access</li>
+        <li>Butler Service</li>
+      </ul>
+      <a href="book.html" class="btn">Book Now</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Travel Explorer Hotels. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function openModal(room) {
+      document.getElementById("modal-" + room).style.display = "block";
+    }
+    function closeModal(room) {
+      document.getElementById("modal-" + room).style.display = "none";
+    }
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modals = document.querySelectorAll(".modal");
+      modals.forEach(modal => {
+        if (event.target === modal) {
+          modal.style.display = "none";
+        }
+      });
+    }
+  </script>
+</body>
+</html>

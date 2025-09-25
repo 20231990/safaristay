@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Now - Travel Explorer Hotels</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .booking {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+    }
+    .booking h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+    .booking label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    .booking input, 
+    .booking select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .total-price {
+      margin: 15px 0;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #1abc9c;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      background: #1abc9c;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 15px;
+    }
+    .btn:hover {
+      background: #16a085;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="book.html" class="active">Book Now</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="booking" class="booking">
+      <h2>Book Your Stay</h2>
+      <form id="bookingForm">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="room">Room Type</label>
+        <select id="room" name="room" required>
+          <option value="" disabled selected>Select a room</option>
+          <option value="50">Standard Room - $50/night</option>
+          <option value="80">Deluxe Room - $80/night</option>
+          <option value="120">Suite - $120/night</option>
+        </select>
+
+        <label for="checkin">Check-in Date</label>
+        <input type="date" id="checkin" name="checkin" required>
+
+        <label for="checkout">Check-out Date</label>
+        <input type="date" id="checkout" name="checkout" required>
+
+        <label for="guests">Guests</label>
+        <input type="number" id="guests" name="guests" min="1" required>
+
+        <p class="total-price" id="totalPrice">Total: $0</p>
+
+        <button type="submit" class="btn">Book Now</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Travel Explorer Hotels. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById("bookingForm");
+    const totalPriceEl = document.getElementById("totalPrice");
+
+    function calculateTotal() {
+      const roomPrice = parseFloat(document.getElementById("room").value) || 0;
+      const checkin = new Date(document.getElementById("checkin").value);
+      const checkout = new Date(document.getElementById("checkout").value);
+
+      if (roomPrice && checkin && checkout && checkout > checkin) {
+        const nights = (checkout - checkin) / (1000 * 60 * 60 * 24);
+        const total = nights * roomPrice;
+        totalPriceEl.textContent = `Total: $${total}`;
+      } else {
+        totalPriceEl.textContent = "Total: $0";
+      }
+    }
+
+    document.getElementById("room").addEventListener("change", calculateTotal);
+    document.getElementById("checkin").addEventListener("change", calculateTotal);
+    document.getElementById("checkout").addEventListener("change", calculateTotal);
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      alert("✅ Thank you, " + document.getElementById("name").value + "! Your booking has been received.");
+      form.reset();
+      totalPriceEl.textContent = "Total: $0";
+    });
+  </script>
+</body>
+</html>
